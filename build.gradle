@@ -1,0 +1,69 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+// 产物文件名与运行期版本号都带上游戏版本：v1.0.0+26.4
+version = "v${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // Loom adds the Minecraft and Fabric repositories automatically.
+    // Add repositories for additional mod dependencies here.
+}
+
+dependencies {
+    // Minecraft 26.4 is shipped unobfuscated, so no mappings are required.
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    // fabric.mod.json 里的版本号不带 "v" 前缀，保持合法的语义化版本（1.0.0+26.4）
+    def metadataVersion = "${project.mod_version}+${project.minecraft_version}"
+    inputs.property "version", metadataVersion
+
+    filesMatching("fabric.mod.json") {
+        expand "version": metadataVersion
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = 25
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+    from("LICENSE.GPL-3.0") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+
+    repositories {
+        // Add repositories to publish to here.
+    }
+}

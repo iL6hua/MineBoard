@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "mineboard",
+  "version": "${version}",
+  "name": "MineBoard",
+  "description": "Records how many blocks every player has mined and keeps a live mining leaderboard on the sidebar scoreboard.",
+  "authors": [
+    "iL6hua"
+  ],
+  "contact": {
+    "sources": "https://github.com/iL6hua/MineBoard"
+  },
+  "license": "LGPL-3.0",
+  "icon": "assets/mineboard/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "top.naidc.mineboard.MineBoard"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
