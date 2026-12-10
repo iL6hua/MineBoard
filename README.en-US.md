@@ -1,6 +1,6 @@
 # MineBoard · Mining Leaderboard
 
-[简体中文](README.zh-CN.md) | **English**
+[简体中文](README.md) | **English**
 
 MineBoard is a server-side mod for **Minecraft: Java Edition + Fabric**. It counts how many blocks each player has mined, renders a live leaderboard on the sidebar scoreboard, and provides a set of `/mb` commands for querying and maintaining the data.
 
