@@ -8,6 +8,14 @@ MineBoard is a server-side mod for **Minecraft: Java Edition + Fabric**. It coun
 
 ---
 
+## Preview
+
+![MineBoard sidebar preview](docs/demo.png)
+
+The sidebar shows the mining leaderboard, with online/recorded players, TPS / MSPT and CPU / MEM usage pinned to the bottom.
+
+---
+
 ## Features
 
 - **Automatic tracking**: listens to `PlayerBlockBreakEvents.AFTER`; every successfully broken block counts as 1.

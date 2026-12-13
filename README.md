@@ -8,6 +8,14 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
 
 ---
 
+## 预览
+
+![MineBoard 侧边栏效果](docs/demo.png)
+
+侧边栏显示挖掘排行榜，底部固定展示在线/记录人数、TPS / MSPT 与 CPU / 内存占用。
+
+---
+
 ## 功能特性
 
 - **自动统计**：监听 `PlayerBlockBreakEvents.AFTER`，玩家每成功挖掉一个方块就记 1 个。
