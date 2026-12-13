@@ -73,6 +73,19 @@ public final class FormatUtil {
     }
 
     /**
+     * MSPT（每 tick 平均毫秒数）保留一位小数。
+     *
+     * @param value MSPT 数值
+     * @return 保留一位小数的 MSPT
+     */
+    public static String mspt(double value) {
+        if (!Double.isFinite(value) || value < 0.0) {
+            return "N/A";
+        }
+        return decimal1(Math.min(10_000.0, value));
+    }
+
+    /**
      * 把方块 ID（{@code minecraft:stone}）转换成可读名称（{@code stone}）。
      *
      * @param blockId 方块 ID

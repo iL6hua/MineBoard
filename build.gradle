@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-// 产物文件名与运行期版本号都带上游戏版本：v1.0.0+26.4
+// 产物文件名与运行期版本号都带上游戏版本，例如 v1.0.1+26.4
 version = "v${project.mod_version}+${project.minecraft_version}"
 group = project.maven_group
 
@@ -25,7 +25,7 @@ dependencies {
 }
 
 processResources {
-    // fabric.mod.json 里的版本号不带 "v" 前缀，保持合法的语义化版本（1.0.0+26.4）
+    // fabric.mod.json 里的版本号不带 "v" 前缀，保持合法的语义化版本（例如 1.0.1+26.4）
     def metadataVersion = "${project.mod_version}+${project.minecraft_version}"
     inputs.property "version", metadataVersion
 

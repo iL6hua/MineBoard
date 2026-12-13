@@ -21,7 +21,8 @@ import java.util.regex.PatternSyntaxException;
  * <p>文本字段支持 {@code &} / {@code §} 颜色代码，标题、行格式与页脚都支持占位符：</p>
  * <ul>
  *   <li>标题 / 页脚：{@code {total}} 全服累计、{@code {players}} 已记录玩家数、{@code {top}} 第一名、
- *       {@code {online}} 在线人数、{@code {tps}} 当前 TPS、{@code {cpu}} 系统 CPU 占用、{@code {mem}} 系统内存占用</li>
+ *       {@code {online}} 在线人数、{@code {tps}} 当前 TPS、{@code {mspt}} 当前 MSPT、
+ *       {@code {cpu}} 系统 CPU 占用、{@code {mem}} 系统内存占用</li>
  *   <li>行格式：{@code {rank}} 名次、{@code {player}} 玩家名、{@code {count}} 挖掘数</li>
  * </ul>
  */
@@ -45,12 +46,13 @@ final class MineBoardConfig {
 
     /**
      * 固定在侧边栏底部的信息行，按顺序显示为负分（-1、-2、-3…），
-     * 支持 {@code {players}}、{@code {online}}、{@code {total}}、{@code {tps}}、{@code {cpu}}、{@code {mem}} 占位符。
+     * 支持 {@code {players}}、{@code {online}}、{@code {total}}、{@code {tps}}、{@code {mspt}}、
+     * {@code {cpu}}、{@code {mem}} 占位符。
      * 设为空数组即可关闭页脚。
      */
     public List<String> footerLines = new ArrayList<>(List.of(
             "§a在线 §f{online} §7| §a记录 §f{players}",
-            "§aTPS: §f{tps}",
+            "§aTPS: §f{tps} §7| §aMSPT: §f{mspt}",
             "§aCPU: §f{cpu}% §7| §aMEM: §f{mem}%"));
 
     /** 排行榜刷新间隔：{@code 20} 表示 1 秒（按 20 tps 换算成真实时间，不随 {@code /tick rate} 变化）。 */

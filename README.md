@@ -12,7 +12,7 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
 
 - **自动统计**：监听 `PlayerBlockBreakEvents.AFTER`，玩家每成功挖掉一个方块就记 1 个。
 - **实时侧边栏**：按累计挖掘数排序，显示前 N 名（默认 10 行，可配 1–15 行），支持 `&`/`§` 颜色代码与十六进制颜色（`&#RRGGBB`）。
-- **页脚信息**：底部固定显示「在线 / 记录玩家数」、TPS、CPU/MEM 占用；页脚用 -1/-2/-3 负分实现，行数、文案、颜色都能在配置里自由增删。TPS 显示实际 tick 速率。
+- **页脚信息**：底部固定显示「在线 / 记录玩家数」、TPS / MSPT、CPU/MEM 占用；页脚用 -1/-2/-3 负分实现，行数、文案、颜色都能在配置里自由增删。TPS 与 MSPT 均为实时值。
 - **标题占位符**：`{total}` 全服累计、`{players}` 上榜人数、`{top}` 第一名、`{online}` 在线人数，数字自动千分位。
 - **行格式占位符**：`{rank}`、`{player}`、`{count}`，可自由定制样式。
 - **明细统计**：可选记录每种方块的挖掘数，支持 `/mb stats <玩家>` 与 `/mb blocks`。
@@ -43,9 +43,9 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
 
 | Minecraft | MineBoard |
 | --- | --- |
-| 26.4 | v1.0.0+26.4 |
+| 26.4 | v1.0.1+26.4 |
 
-> 上表只列出实际发布/维护的适配版本，适配新游戏版本后在此追加一行。构建产物的文件名就是 `mineboard-v<mod_version>+<minecraft_version>.jar`，例如 `mineboard-v1.0.0+26.4.jar`。
+> 上表只列出实际发布/维护的适配版本，适配新游戏版本后在此追加一行。构建产物的文件名就是 `mineboard-v<mod_version>+<minecraft_version>.jar`，例如 `mineboard-v1.0.1+26.4.jar`。
 
 ---
 
@@ -96,7 +96,7 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
 | `lines` | `10` | 玩家行数（1–15）；加上页脚后总行数不会超过 15 |
 | `footerLines` | 见下方默认值 | 固定在侧边栏底部的信息行，用负分（-1、-2、-3…）实现；设为 `[]` 关闭 |
 | `updateIntervalTicks` | `40` | 排行榜刷新间隔，按真实时间计：`20` = 1 秒（以 20 tps 为基准，不随 `/tick rate` 变化）；即使没人挖方块也会定时刷新 |
-| `footerUpdateIntervalTicks` | `40` | 页脚 TPS / CPU / MEM 的刷新间隔，同样按真实时间计：`20` = 1 秒；调小更实时，调大更省带宽 |
+| `footerUpdateIntervalTicks` | `40` | 页脚 TPS / MSPT / CPU / MEM 的刷新间隔，同样按真实时间计：`20` = 1 秒；调小更实时，调大更省带宽 |
 | `saveIntervalSeconds` | `300` | 自动保存间隔（秒），`0` 表示只在关服时保存 |
 | `countCreative` | `false` | 是否统计创造模式挖掘 |
 | `countSpectator` | `false` | 是否统计旁观者模式 |
@@ -107,7 +107,7 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
 
 占位符：
 
-- 标题 / 页脚：`{total}` 全服累计、`{players}` 已记录玩家数、`{online}` 在线人数、`{top}` 第一名、`{tps}` 当前 TPS、`{cpu}` 系统 CPU 占用、`{mem}` 系统内存占用
+- 标题 / 页脚：`{total}` 全服累计、`{players}` 已记录玩家数、`{online}` 在线人数、`{top}` 第一名、`{tps}` 当前 TPS、`{mspt}` 当前 MSPT、`{cpu}` 系统 CPU 占用、`{mem}` 系统内存占用
 - 行格式：`{rank}` 名次、`{player}` 玩家名、`{count}` 挖掘数
 
 示例（默认外观：玩家名 + 右侧红色挖掘数 + 底部三行信息）：
@@ -120,7 +120,7 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
   "lines": 12,
   "footerLines": [
     "§a在线 §f{online} §7| §a记录 §f{players}",
-    "§aTPS: §f{tps}",
+    "§aTPS: §f{tps} §7| §aMSPT: §f{mspt}",
     "§aCPU: §f{cpu}% §7| §aMEM: §f{mem}%"
   ],
   "updateIntervalTicks": 40,
@@ -190,7 +190,7 @@ export JAVA_HOME=/path/to/jdk
 ./gradlew build
 ```
 
-产物：`build/libs/mineboard-v1.0.0+26.4.jar`（以及 `-sources.jar`），文件名格式为 `mineboard-v<mod_version>+<minecraft_version>.jar`，两个版本号都来自 `gradle.properties`。
+产物：`build/libs/mineboard-v1.0.1+26.4.jar`（以及 `-sources.jar`），文件名格式为 `mineboard-v<mod_version>+<minecraft_version>.jar`，两个版本号都来自 `gradle.properties`。
 
 > 如果 `services.gradle.org` 下载 Gradle 很慢或连接被重置，可以把 `gradle/wrapper/gradle-wrapper.properties` 里的
 > `distributionUrl` 换成镜像中**同一 Gradle 版本**的地址，例如

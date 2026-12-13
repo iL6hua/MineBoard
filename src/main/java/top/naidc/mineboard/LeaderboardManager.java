@@ -243,6 +243,7 @@ final class LeaderboardManager {
                 .replace("{online}", Integer.toString(this.server.getPlayerList().getPlayerCount()))
                 .replace("{top}", topName)
                 .replace("{tps}", FormatUtil.tps(stats.tps()))
+                .replace("{mspt}", FormatUtil.mspt(stats.mspt()))
                 .replace("{cpu}", FormatUtil.percent(stats.cpu()))
                 .replace("{mem}", FormatUtil.percent(stats.mem()));
     }
@@ -270,6 +271,7 @@ final class LeaderboardManager {
                 .replace("{online}", Integer.toString(this.server.getPlayerList().getPlayerCount()))
                 .replace("{total}", FormatUtil.number(trackedTotal()))
                 .replace("{tps}", FormatUtil.tps(stats.tps()))
+                .replace("{mspt}", FormatUtil.mspt(stats.mspt()))
                 .replace("{cpu}", FormatUtil.percent(stats.cpu()))
                 .replace("{mem}", FormatUtil.percent(stats.mem()));
     }

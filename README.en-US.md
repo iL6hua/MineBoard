@@ -12,7 +12,7 @@ MineBoard is a server-side mod for **Minecraft: Java Edition + Fabric**. It coun
 
 - **Automatic tracking**: listens to `PlayerBlockBreakEvents.AFTER`; every successfully broken block counts as 1.
 - **Live sidebar**: sorted by total blocks mined, showing the top N players (default 10 rows, 1–15 configurable). Supports `&`/`§` color codes and hex colors (`&#RRGGBB`).
-- **Footer stats**: a fixed footer showing online/recorded player counts, TPS and CPU/MEM usage. Footer rows are implemented as negative scores (-1/-2/-3), so rows, text and colors are fully configurable. TPS shows the real tick rate.
+- **Footer stats**: a fixed footer showing online/recorded player counts, TPS / MSPT and CPU/MEM usage. Footer rows are implemented as negative scores (-1/-2/-3), so rows, text and colors are fully configurable. TPS and MSPT are both live values.
 - **Title placeholders**: `{total}`, `{players}`, `{top}`, `{online}`, with automatic thousands separators.
 - **Line placeholders**: `{rank}`, `{player}`, `{count}` for custom formatting.
 - **Per-block statistics**: optionally records counts per block type; see `/mb stats <player>` and `/mb blocks`.
@@ -43,9 +43,9 @@ MineBoard is a server-side mod for **Minecraft: Java Edition + Fabric**. It coun
 
 | Minecraft | MineBoard |
 | --- | --- |
-| 26.4 | v1.0.0+26.4 |
+| 26.4 | v1.0.1+26.4 |
 
-> The table only lists versions that are actually released/maintained; add a row when a new game version is supported. Build artifacts are named `mineboard-v<mod_version>+<minecraft_version>.jar`, e.g. `mineboard-v1.0.0+26.4.jar`.
+> The table only lists versions that are actually released/maintained; add a row when a new game version is supported. Build artifacts are named `mineboard-v<mod_version>+<minecraft_version>.jar`, e.g. `mineboard-v1.0.1+26.4.jar`.
 
 ---
 
@@ -96,7 +96,7 @@ Path: `config/mineboard/config.json`
 | `lines` | `10` | Number of player rows (1–15); footer rows share the 15-row limit |
 | `footerLines` | see below | Rows pinned to the bottom, implemented as negative scores (-1, -2, -3…); set to `[]` to disable |
 | `updateIntervalTicks` | `40` | Leaderboard refresh interval in real time: `20` = 1 second (based on 20 tps, unaffected by `/tick rate`); refreshes even when nobody is mining |
-| `footerUpdateIntervalTicks` | `40` | Footer TPS/CPU/MEM refresh interval, also real-time: `20` = 1 second; smaller is more responsive, larger saves bandwidth |
+| `footerUpdateIntervalTicks` | `40` | Footer TPS/MSPT/CPU/MEM refresh interval, also real-time: `20` = 1 second; smaller is more responsive, larger saves bandwidth |
 | `saveIntervalSeconds` | `300` | Auto-save interval in seconds; `0` saves only on shutdown |
 | `countCreative` | `false` | Count mining in creative mode |
 | `countSpectator` | `false` | Count mining in spectator mode |
@@ -107,7 +107,7 @@ Path: `config/mineboard/config.json`
 
 Placeholders:
 
-- Title / footer: `{total}` server total, `{players}` recorded players, `{online}` online players, `{top}` first place, `{tps}` current TPS, `{cpu}` system CPU usage, `{mem}` system memory usage
+- Title / footer: `{total}` server total, `{players}` recorded players, `{online}` online players, `{top}` first place, `{tps}` current TPS, `{mspt}` current MSPT, `{cpu}` system CPU usage, `{mem}` system memory usage
 - Line format: `{rank}`, `{player}`, `{count}`
 
 Example (default look: player name + red total + three footer rows; the Chinese strings are the shipped defaults and can be replaced with anything):
@@ -120,7 +120,7 @@ Example (default look: player name + red total + three footer rows; the Chinese 
   "lines": 12,
   "footerLines": [
     "§a在线 §f{online} §7| §a记录 §f{players}",
-    "§aTPS: §f{tps}",
+    "§aTPS: §f{tps} §7| §aMSPT: §f{mspt}",
     "§aCPU: §f{cpu}% §7| §aMEM: §f{mem}%"
   ],
   "updateIntervalTicks": 40,
@@ -190,7 +190,7 @@ export JAVA_HOME=/path/to/jdk
 ./gradlew build
 ```
 
-Output: `build/libs/mineboard-v1.0.0+26.4.jar` (plus `-sources.jar`). The file name pattern is `mineboard-v<mod_version>+<minecraft_version>.jar`, and both versions come from `gradle.properties`.
+Output: `build/libs/mineboard-v1.0.1+26.4.jar` (plus `-sources.jar`). The file name pattern is `mineboard-v<mod_version>+<minecraft_version>.jar`, and both versions come from `gradle.properties`.
 
 > If downloading Gradle from `services.gradle.org` is slow or the connection resets, replace `distributionUrl` in `gradle/wrapper/gradle-wrapper.properties` with a mirror URL for the **same Gradle version**, e.g.
 > `distributionUrl=https\://mirrors.cloud.tencent.com/gradle/gradle-<version>-bin.zip`.

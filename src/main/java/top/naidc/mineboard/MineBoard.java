@@ -60,15 +60,15 @@ public final class MineBoard implements ModInitializer {
     private int tpsWindowTicks;
     private volatile double tps = 20.0;
 
-    private volatile Stats footerStats = new Stats(20.0, -1.0, -1.0);
+    private volatile Stats footerStats = new Stats(20.0, 0.0, -1.0, -1.0);
 
     /** 数据代际号：{@code /mb reloaddata} 后递增，用来丢弃过期的异步写盘任务。 */
     private final AtomicLong dataGeneration = new AtomicLong();
 
     /**
-     * 页脚展示的服务器状态快照（TPS / CPU / 内存），按 {@code footerUpdateIntervalTicks} 更新。
+     * 页脚展示的服务器状态快照（TPS / MSPT / CPU / 内存），按 {@code footerUpdateIntervalTicks} 更新。
      */
-    record Stats(double tps, double cpu, double mem) {
+    record Stats(double tps, double mspt, double cpu, double mem) {
     }
 
     @Override
@@ -109,7 +109,8 @@ public final class MineBoard implements ModInitializer {
         this.tpsWindowTicks = 0;
         this.tpsWindowStartNanos = System.nanoTime();
         this.lastFooterNanos = this.lastSaveNanos;
-        this.footerStats = new Stats(this.tps, SystemMetrics.cpuPercent(), SystemMetrics.memoryPercent());
+        this.footerStats = new Stats(this.tps, server.getCurrentSmoothedTickTime(),
+                SystemMetrics.cpuPercent(), SystemMetrics.memoryPercent());
         ensureIoExecutor();
 
         this.leaderboard = new LeaderboardManager(server, this);
@@ -147,7 +148,8 @@ public final class MineBoard implements ModInitializer {
         long footerIntervalNanos = Math.max(1, this.config.footerUpdateIntervalTicks) * 50_000_000L;
         if (now - this.lastFooterNanos >= footerIntervalNanos) {
             this.lastFooterNanos = now;
-            this.footerStats = new Stats(this.tps, SystemMetrics.cpuPercent(), SystemMetrics.memoryPercent());
+            this.footerStats = new Stats(this.tps, server.getCurrentSmoothedTickTime(),
+                    SystemMetrics.cpuPercent(), SystemMetrics.memoryPercent());
             this.leaderboard.refresh();
         }
 
