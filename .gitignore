@@ -28,3 +28,8 @@ Thumbs.db
 
 # Local test server (ignored entirely)
 server/
+
+# Docs: only the screenshots used by the READMEs are tracked
+docs/*
+!docs/demo.png
+!docs/demo-en_US.png
