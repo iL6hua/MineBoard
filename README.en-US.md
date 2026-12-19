@@ -51,9 +51,10 @@ The sidebar shows the mining leaderboard, with online/recorded players, TPS / MS
 
 | Minecraft | MineBoard |
 | --- | --- |
+| 26.4.1 | v1.0.2+26.4.1 |
 | 26.4 | v1.0.1+26.4 |
 
-> The table only lists versions that are actually released/maintained; add a row when a new game version is supported. Build artifacts are named `mineboard-v<mod_version>+<minecraft_version>.jar`, e.g. `mineboard-v1.0.1+26.4.jar`.
+> The table only lists versions that are actually released/maintained; add a row when a new game version is supported. Build artifacts are named `mineboard-v<mod_version>+<minecraft_version>.jar`, e.g. `mineboard-v1.0.2+26.4.1.jar`.
 
 ---
 
@@ -198,7 +199,7 @@ export JAVA_HOME=/path/to/jdk
 ./gradlew build
 ```
 
-Output: `build/libs/mineboard-v1.0.1+26.4.jar` (plus `-sources.jar`). The file name pattern is `mineboard-v<mod_version>+<minecraft_version>.jar`, and both versions come from `gradle.properties`.
+Output: `build/libs/mineboard-v1.0.2+26.4.1.jar` (plus `-sources.jar`). The file name pattern is `mineboard-v<mod_version>+<minecraft_version>.jar`, and both versions come from `gradle.properties`.
 
 > If downloading Gradle from `services.gradle.org` is slow or the connection resets, replace `distributionUrl` in `gradle/wrapper/gradle-wrapper.properties` with a mirror URL for the **same Gradle version**, e.g.
 > `distributionUrl=https\://mirrors.cloud.tencent.com/gradle/gradle-<version>-bin.zip`.

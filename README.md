@@ -51,9 +51,10 @@ MineBoard 是一个面向 **Minecraft: Java Edition + Fabric** 的服务端 Mod�
 
 | Minecraft | MineBoard |
 | --- | --- |
+| 26.4.1 | v1.0.2+26.4.1 |
 | 26.4 | v1.0.1+26.4 |
 
-> 上表只列出实际发布/维护的适配版本，适配新游戏版本后在此追加一行。构建产物的文件名就是 `mineboard-v<mod_version>+<minecraft_version>.jar`，例如 `mineboard-v1.0.1+26.4.jar`。
+> 上表只列出实际发布/维护的适配版本，适配新游戏版本后在此追加一行。构建产物的文件名就是 `mineboard-v<mod_version>+<minecraft_version>.jar`，例如 `mineboard-v1.0.2+26.4.1.jar`。
 
 ---
 
@@ -198,7 +199,7 @@ export JAVA_HOME=/path/to/jdk
 ./gradlew build
 ```
 
-产物：`build/libs/mineboard-v1.0.1+26.4.jar`（以及 `-sources.jar`），文件名格式为 `mineboard-v<mod_version>+<minecraft_version>.jar`，两个版本号都来自 `gradle.properties`。
+产物：`build/libs/mineboard-v1.0.2+26.4.1.jar`（以及 `-sources.jar`），文件名格式为 `mineboard-v<mod_version>+<minecraft_version>.jar`，两个版本号都来自 `gradle.properties`。
 
 > 如果 `services.gradle.org` 下载 Gradle 很慢或连接被重置，可以把 `gradle/wrapper/gradle-wrapper.properties` 里的
 > `distributionUrl` 换成镜像中**同一 Gradle 版本**的地址，例如
